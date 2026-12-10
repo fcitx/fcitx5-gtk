@@ -9,6 +9,7 @@
 
 #include "fcitxflags.h"
 #include <cairo.h>
+#include <cstdlib>
 #include <glib-object.h>
 #include <memory>
 #include <utility>
