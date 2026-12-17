@@ -86,7 +86,7 @@ constexpr uint64_t purpose_related_capability =
     fcitx::FcitxCapabilityFlag_Alpha | fcitx::FcitxCapabilityFlag_Digit |
     fcitx::FcitxCapabilityFlag_Number | fcitx::FcitxCapabilityFlag_Dialable |
     fcitx::FcitxCapabilityFlag_Url | fcitx::FcitxCapabilityFlag_Email |
-    fcitx::FcitxCapabilityFlag_Password;
+    fcitx::FcitxCapabilityFlag_Password | fcitx::FcitxCapabilityFlag_Terminal;
 
 constexpr uint64_t hints_related_capability =
     fcitx::FcitxCapabilityFlag_SpellCheck |
