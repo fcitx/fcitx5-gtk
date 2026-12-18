@@ -1728,6 +1728,10 @@ void _fcitx_im_context_input_purpose_changed_cb(GObject *gobject, GParamSpec *,
         CASE_PURPOSE(GTK_INPUT_PURPOSE_PIN,
                      (guint64)fcitx::FcitxCapabilityFlag_Password |
                          (guint64)fcitx::FcitxCapabilityFlag_Digit)
+#if GTK_CHECK_VERSION(3, 24, 14)
+        CASE_PURPOSE(GTK_INPUT_PURPOSE_TERMINAL,
+                     fcitx::FcitxCapabilityFlag_Terminal)
+#endif
     case GTK_INPUT_PURPOSE_FREE_FORM:
     default:
         break;
