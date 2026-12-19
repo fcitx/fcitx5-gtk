@@ -1428,6 +1428,7 @@ void _fcitx_im_context_input_hints_changed_cb(GObject *gobject, GParamSpec *,
                 fcitx::FcitxCapabilityFlag_UppwercaseSentences)
     CHECK_HINTS(GTK_INPUT_HINT_INHIBIT_OSK,
                 fcitx::FcitxCapabilityFlag_NoOnScreenKeyboard)
+    CHECK_HINTS(GTK_INPUT_HINT_PRIVATE, fcitx::FcitxCapabilityFlag_Sensitive)
 
     _fcitx_im_context_set_capability(fcitxcontext, FALSE);
 }
