@@ -97,7 +97,8 @@ constexpr uint64_t hints_related_capability =
     fcitx::FcitxCapabilityFlag_Uppercase |
     fcitx::FcitxCapabilityFlag_UppercaseWords |
     fcitx::FcitxCapabilityFlag_UppwercaseSentences |
-    fcitx::FcitxCapabilityFlag_NoOnScreenKeyboard;
+    fcitx::FcitxCapabilityFlag_NoOnScreenKeyboard |
+    fcitx::FcitxCapabilityFlag_Sensitive;
 
 constexpr uint32_t HandledMask = (1 << 24);
 constexpr uint32_t IgnoredMask = (1 << 25);
