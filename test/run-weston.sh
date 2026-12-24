@@ -18,7 +18,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-WESTON_ARGS="--backend=headless --no-config --idle-time=0 --socket=$SOCKET"
+WESTON_ARGS="--backend=headless-backend.so --no-config --idle-time=0 --socket=$SOCKET"
 if "$WESTON" --help 2>/dev/null | grep -q -- "--fake-seat"; then
     WESTON_ARGS="$WESTON_ARGS --fake-seat"
 fi
