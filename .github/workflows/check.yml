@@ -38,7 +38,7 @@ jobs:
     steps:
       - name: Install dependencies
         run: |
-          pacman -Syu --noconfirm base-devel clang cmake ninja extra-cmake-modules fmt libuv git glib2-devel gtk3 gtk4 libx11 gobject-introspection
+          pacman -Syu --noconfirm base-devel clang cmake ninja extra-cmake-modules fmt libuv git glib2-devel gtk3 gtk4 libx11 gobject-introspection weston dbus
       - uses: actions/checkout@v4
         with:
           path: fcitx5-gtk
@@ -51,3 +51,6 @@ jobs:
             -DENABLE_GTK2_IM_MODULE=Off
             -DENABLE_GTK3_IM_MODULE=On
             -DENABLE_GTK4_IM_MODULE=On
+            -DENABLE_TEST=On
+      - name: Run tests
+        run: ctest --test-dir fcitx5-gtk/build --output-on-failure
