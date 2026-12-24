@@ -65,8 +65,10 @@ fcitx_client_side_popup_parent_weak_notify(gpointer data,
     auto *self = FCITX_CLIENT_SIDE_POPUP(data);
     if (gtk_widget_get_parent(GTK_WIDGET(self)) ==
         reinterpret_cast<GtkWidget *>(where_the_object_was)) {
+        g_object_ref(self);
         gtk_widget_unparent(GTK_WIDGET(self));
         gtk_popover_popdown(GTK_POPOVER(self));
+        g_object_unref(self);
     }
 }
 

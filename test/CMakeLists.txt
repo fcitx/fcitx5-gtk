@@ -7,7 +7,7 @@ if (ENABLE_GTK4_IM_MODULE)
     find_program(WESTON_EXECUTABLE weston)
     if (WESTON_EXECUTABLE)
         add_test(NAME test-gtk4-imcontext
-          COMMAND /bin/sh "${CMAKE_CURRENT_SOURCE_DIR}/run-weston.sh"
+          COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/run-weston.sh"
             "${WESTON_EXECUTABLE}"
             "${CMAKE_CURRENT_BINARY_DIR}"
             $<TARGET_FILE:test-gtk4-imcontext>)
