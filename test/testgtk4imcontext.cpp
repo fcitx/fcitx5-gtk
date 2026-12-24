@@ -76,12 +76,18 @@ public:
 };
 
 void testWidgetFinalization() {
+    GtkIMContext *probe = gtk_im_multicontext_new();
+    g_assert_cmpstr(
+        gtk_im_multicontext_get_context_id(GTK_IM_MULTICONTEXT(probe)), ==,
+        TEST_IM_MODULE_ID);
+    g_object_unref(probe);
+
     const GType widgetTypes[] = {GTK_TYPE_TEXT, GTK_TYPE_TEXT_VIEW};
     for (GType type : widgetTypes) {
         for (int i = 0; i < 10; ++i) {
             GtkWidget *widget = GTK_WIDGET(g_object_new(type, nullptr));
             g_object_ref_sink(widget);
-            g_object_set(widget, "im-module", TEST_IM_MODULE_ID, nullptr);
+            g_assert_nonnull(g_type_class_peek(FCITX_TYPE_IM_CONTEXT));
 
             GtkWidget *weakWidget = widget;
             g_object_add_weak_pointer(
@@ -201,6 +207,7 @@ void testCandidateWindowParentLifecycle() {
 
 int main(int argc, char *argv[]) {
     g_setenv("GTK_A11Y", "none", FALSE);
+    g_setenv("GTK_IM_MODULE", TEST_IM_MODULE_ID, TRUE);
     // Avoid loading system-installed GTK4 IM modules (which may register the
     // same FcitxIMContext GType).
     g_setenv("GTK_EXE_PREFIX", "/nonexistent", TRUE);
