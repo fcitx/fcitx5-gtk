@@ -54,7 +54,6 @@ extern "C" {
 
 /* functions prototype */
 static void fcitx_im_context_class_init(FcitxIMContextClass *klass, gpointer);
-static void fcitx_im_context_class_fini(FcitxIMContextClass *klass, gpointer);
 static void fcitx_im_context_init(FcitxIMContext *im_context, gpointer);
 static void fcitx_im_context_finalize(GObject *obj);
 static void fcitx_im_context_set_client_widget(GtkIMContext *context,
@@ -153,7 +152,7 @@ void fcitx_im_context_register_type(GTypeModule *type_module) {
         (GBaseInitFunc)NULL,
         (GBaseFinalizeFunc)NULL,
         (GClassInitFunc)fcitx_im_context_class_init,
-        (GClassFinalizeFunc)fcitx_im_context_class_fini,
+        (GClassFinalizeFunc)NULL,
         NULL, /* klass data */
         sizeof(FcitxIMContext),
         0,
@@ -249,8 +248,6 @@ static void fcitx_im_context_class_init(FcitxIMContextClass *klass, gpointer) {
                          get_boolean_env("FCITX_ENABLE_SYNC_MODE", FALSE);
     }
 }
-
-static void fcitx_im_context_class_fini(FcitxIMContextClass *, gpointer) {}
 
 static void fcitx_im_context_init(FcitxIMContext *context, gpointer) {
     context->client = NULL;
@@ -407,11 +404,24 @@ static void fcitx_im_context_set_client_widget(GtkIMContext *context,
         return;
     }
 
-    g_clear_object(&fcitxcontext->client_widget);
-    if (!client_widget)
-        return;
+    if (fcitxcontext->client_widget) {
+        g_object_remove_weak_pointer(
+            G_OBJECT(fcitxcontext->client_widget),
+            reinterpret_cast<gpointer *>(&fcitxcontext->client_widget));
+        fcitxcontext->client_widget = NULL;
+    }
 
-    fcitxcontext->client_widget = GTK_WIDGET(g_object_ref(client_widget));
+    if (!client_widget) {
+        if (fcitxcontext->candidate_window) {
+            fcitxcontext->candidate_window->setParent(nullptr);
+        }
+        return;
+    }
+
+    fcitxcontext->client_widget = client_widget;
+    g_object_add_weak_pointer(
+        G_OBJECT(fcitxcontext->client_widget),
+        reinterpret_cast<gpointer *>(&fcitxcontext->client_widget));
 
     _fcitx_im_context_set_capability(fcitxcontext, FALSE);
 

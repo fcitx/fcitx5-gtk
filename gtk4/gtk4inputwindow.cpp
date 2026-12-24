@@ -59,25 +59,31 @@ static void fcitx_client_side_popup_snapshot(GtkWidget *widget,
     cairo_destroy(cr);
 }
 
+static void
+fcitx_client_side_popup_parent_weak_notify(gpointer data,
+                                           GObject *where_the_object_was) {
+    auto *self = FCITX_CLIENT_SIDE_POPUP(data);
+    if (gtk_widget_get_parent(GTK_WIDGET(self)) ==
+        reinterpret_cast<GtkWidget *>(where_the_object_was)) {
+        gtk_widget_unparent(GTK_WIDGET(self));
+        gtk_popover_popdown(GTK_POPOVER(self));
+    }
+}
+
 static void fcitx_client_side_popup_set_parent(FcitxClientSidePopup *self,
                                                GtkWidget *parent) {
     if (parent == gtk_widget_get_parent(GTK_WIDGET(self))) {
         return;
     }
     if (auto *oldParent = gtk_widget_get_parent(GTK_WIDGET(self))) {
-        g_signal_handlers_disconnect_by_data(oldParent, self);
+        g_object_weak_unref(G_OBJECT(oldParent),
+                            fcitx_client_side_popup_parent_weak_notify, self);
         gtk_widget_unparent(GTK_WIDGET(self));
     }
     if (parent) {
         gtk_widget_set_parent(GTK_WIDGET(self), parent);
-        g_signal_connect(parent, "destroy",
-                         G_CALLBACK(+[](GtkWidget *widget, gpointer data) {
-                             if (gtk_widget_get_parent(GTK_WIDGET(data)) ==
-                                 widget) {
-                                 gtk_widget_unparent(GTK_WIDGET(data));
-                             }
-                         }),
-                         self);
+        g_object_weak_ref(G_OBJECT(parent),
+                          fcitx_client_side_popup_parent_weak_notify, self);
     } else {
         gtk_popover_popdown(GTK_POPOVER(self));
     }

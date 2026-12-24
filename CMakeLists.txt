@@ -17,6 +17,7 @@ option(ENABLE_GTK3_IM_MODULE "Enable GTK3 IM Module" ON)
 option(ENABLE_GTK4_IM_MODULE "Enable GTK4 IM Module" ON)
 option(ENABLE_SNOOPER "Enable Key Snooper for gtk app" ON)
 option(BUILD_ONLY_PLUGIN "Build only IM Module" OFF)
+option(ENABLE_TEST "Build Test" OFF)
 
 set(NO_SNOOPER_APPS ".*chrome.*,.*chromium.*,firefox.*,Do.*"
     CACHE STRING "Disable Key Snooper for following app by default.")
@@ -92,6 +93,11 @@ endif()
 
 if (ENABLE_GTK4_IM_MODULE)
 add_subdirectory(gtk4)
+endif()
+
+if (ENABLE_TEST)
+enable_testing()
+add_subdirectory(test)
 endif()
 
 feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)
