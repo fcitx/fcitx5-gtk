@@ -23,17 +23,22 @@ if "$WESTON" --help 2>/dev/null | grep -q -- "--fake-seat"; then
     WESTON_ARGS="$WESTON_ARGS --fake-seat"
 fi
 
-XDG_RUNTIME_DIR="$RUNTIME_DIR" "$WESTON" $WESTON_ARGS >/dev/null 2>&1 &
+WESTON_LOG="$RUNTIME_DIR/weston.log"
+XDG_RUNTIME_DIR="$RUNTIME_DIR" "$WESTON" $WESTON_ARGS >"$WESTON_LOG" 2>&1 &
 WESTON_PID=$!
 
 i=0
 while [ ! -S "$RUNTIME_DIR/$SOCKET" ] && [ "$i" -lt 300 ]; do
+    if ! kill -0 "$WESTON_PID" 2>/dev/null; then
+        break
+    fi
     sleep 0.01
     i=$((i + 1))
 done
 
 if [ ! -S "$RUNTIME_DIR/$SOCKET" ]; then
     echo "Failed to start weston headless compositor" >&2
+    cat "$WESTON_LOG" >&2
     exit 1
 fi
 
